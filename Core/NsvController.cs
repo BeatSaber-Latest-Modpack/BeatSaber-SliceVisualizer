@@ -70,7 +70,8 @@ namespace SliceVisualizer.Core
 
             foreach (var slicedBlock in _slicedBlockPool)
             {
-                if (slicedBlock is null) { continue; }
+                // Unity already destroyed the blocks when the game is closed during a map
+                if (slicedBlock == null) { continue; }
                 slicedBlock.Dispose();
             }
         }
